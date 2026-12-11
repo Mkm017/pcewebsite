@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Every colour, font and shadow used by components comes from here,
+ * so a brand change is a one-file edit.
+ *
+ * Palette is sampled from the PCE emblem: indigo (#3E4095), red (#ED3237) and the globe's
+ * yellow (#FFF212). Yellow is reserved for "you are here" signals (active nav, focus on dark).
+ */
+@theme {
+  --color-primary: #3e4095;
+  --color-primary-light: #5557b0;
+  --color-primary-dark: #1f2060; /* deep indigo: nav, top bar, footer, dark panels */
+  --color-primary-deeper: #17184a;
+  --color-brand-red: #ed3237; /* decorative only: fails contrast as a text background */
+  --color-accent: #d3222a; /* actions: white text passes AA (5.2:1) */
+  --color-accent-light: #ed3237;
+  --color-accent-dark: #b01c23;
+  --color-highlight: #fff212;
+  --color-ink: #1a1c3a;
+  --color-muted: #5a5f7a;
+  --color-mist: #f3f4fa;
+  --color-line: #e2e4f0;
+  --color-line-strong: #8d91ad; /* form borders: 3:1 against white */
+  --color-mist-deep: #e8eaf5;
+
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-devanagari: var(--font-noto-devanagari), serif;
+
+  --shadow-card: 0 1px 2px rgb(26 28 58 / 0.06), 0 6px 20px -8px rgb(26 28 58 / 0.14);
+  --shadow-card-hover: 0 2px 4px rgb(26 28 58 / 0.06), 0 18px 36px -14px rgb(62 64 149 / 0.32);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-progress: progress var(--duration, 6s) linear forwards;
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Navigation bar: deep indigo with a gentle same-hue shift, like the reference site's nav. */
+@utility bg-nav {
+  background-image: linear-gradient(135deg, #2d2f7c 0%, #1f2060 100%);
+}
+
+/* Subtle dot texture for dark panels (decorative, not a colour gradient). */
+@utility bg-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Anchored sections land below the sticky header and the page bar (both publish their heights). */
+    scroll-padding-top: calc(var(--header-h, 0px) + var(--pagebar-h, 0px) + 16px);
+  }
+
+  body {
+    @apply bg-white font-sans text-[0.9375rem] leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-[-0.01em] text-balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .bg-primary :focus-visible,
+  .bg-primary-dark :focus-visible,
+  .bg-ink :focus-visible {
+    outline-color: var(--color-highlight);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
