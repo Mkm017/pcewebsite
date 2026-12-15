@@ -8,6 +8,12 @@ interface DesktopNavProps {
   items: NavItem[];
   /** Current pathname; marks the matching item. Omitted while the path is unknown (prerender). */
   activePath?: string;
+  /** Label of an item whose panel is held shut, even while hovered (set after one of its links is clicked). */
+  dismissed?: string;
+  /** Called with the item's label when a link in it is clicked. */
+  onNavigate?: (label: string) => void;
+  /** Called with the item's label when the pointer leaves it. */
+  onLeave?: (label: string) => void;
 }
 
 /** Panel width and columns by number of groups. */
@@ -27,9 +33,9 @@ function alignment(index: number, count: number) {
 /**
  * Primary navigation bar. The open item turns white and joins its panel, which repeats the section
  * name and lists the links in titled groups, so it is always clear what a link belongs to.
- * Opens on hover and on keyboard focus, no JS.
+ * Opens on hover and on keyboard focus with CSS alone; the optional handlers only close a panel after a click.
  */
-export function DesktopNav({ items, activePath }: DesktopNavProps) {
+export function DesktopNav({ items, activePath, dismissed, onNavigate, onLeave }: DesktopNavProps) {
   return (
     <nav aria-label="Main" className="hidden lg:block">
       <ul className="flex items-stretch justify-between">
@@ -39,7 +45,13 @@ export function DesktopNav({ items, activePath }: DesktopNavProps) {
           const layout = layouts[Math.min(groups.length, 3)];
 
           return (
-            <li key={item.label} className="group relative">
+            <li
+              key={item.label}
+              // Without the group class none of the group-hover styles apply, so the panel stays shut.
+              className={cn("relative", dismissed !== item.label && "group")}
+              onClick={onNavigate && ((event) => (event.target as Element).closest("a") && onNavigate(item.label))}
+              onPointerLeave={onLeave && (() => onLeave(item.label))}
+            >
               <SmartLink
                 href={item.href}
                 aria-current={active ? "page" : undefined}

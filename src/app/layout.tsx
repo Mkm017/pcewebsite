@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${publicSans.variable} ${sourceSerif.variable} ${notoDevanagari.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${publicSans.variable} ${sourceSerif.variable} ${notoDevanagari.variable}`}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"

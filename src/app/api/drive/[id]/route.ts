@@ -1,4 +1,4 @@
-import { annualReports, organogram, recognitionGroups } from "@/content/documents";
+import { annualReports, governanceDocuments, organogram, recognitionGroups } from "@/content/documents";
 import { driveFileId, driveLinks } from "@/lib/drive";
 
 /**
@@ -7,7 +7,7 @@ import { driveFileId, driveLinks } from "@/lib/drive";
  * Only files listed in src/content/documents.ts are served: this is not an open proxy.
  */
 const published = new Set(
-  [organogram, ...annualReports, ...recognitionGroups.flatMap((group) => group.documents)]
+  [organogram, ...annualReports, ...governanceDocuments, ...recognitionGroups.flatMap((group) => group.documents)]
     .map((doc) => doc.drive)
     .filter((drive): drive is string => Boolean(drive?.trim()))
     .map(driveFileId),

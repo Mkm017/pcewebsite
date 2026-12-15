@@ -39,7 +39,7 @@ export default function RecognitionsPage() {
       <Timeline
         id="timeline"
         title="Milestones over the years"
-        description="Pick a year to see what the college achieved, with links to the documents below."
+        description="Scroll through the years to see what the college achieved, with links to the documents below."
         milestones={recognitionMilestones}
       />
 

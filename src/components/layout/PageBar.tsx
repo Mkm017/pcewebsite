@@ -25,6 +25,7 @@ interface PageBarProps {
 export function PageBar({ breadcrumbs, sections = [] }: PageBarProps) {
   const [activeId, setActiveId] = useState<string>();
   const listRef = useRef<HTMLUListElement>(null);
+  const [pill, setPill] = useState<{ left: number; top: number; width: number; height: number }>();
 
   // Scroll-spy: the active section is the last one whose top has passed the sticky bars.
   useEffect(() => {
@@ -51,12 +52,21 @@ export function PageBar({ breadcrumbs, sections = [] }: PageBarProps) {
     };
   }, [sections]);
 
-  // Keep the highlighted link in view when the list is wider than the bar. Instant, because this
-  // runs while the page is scrolling (often smoothly, after a jump link) and the two would clash.
+  // Keep the highlighted link in view when the list is wider than the bar, gliding to it, and
+  // move the highlight pill under it. The pill is re-measured when the list changes size (fonts, resize).
   useEffect(() => {
     const list = listRef.current;
-    const active = list?.querySelector<HTMLElement>("[aria-current]")?.parentElement;
-    if (list && active) centerInStrip(list, active, { smooth: false });
+    if (!list) return;
+    const measure = () => {
+      const active = list.querySelector<HTMLElement>("[aria-current]")?.parentElement;
+      setPill(active ? { left: active.offsetLeft, top: active.offsetTop, width: active.offsetWidth, height: active.offsetHeight } : undefined);
+      return active;
+    };
+    const active = measure();
+    if (active) centerInStrip(list, active);
+    const observer = new ResizeObserver(() => measure());
+    observer.observe(list);
+    return () => observer.disconnect();
   }, [activeId]);
 
   return (
@@ -68,17 +78,26 @@ export function PageBar({ breadcrumbs, sections = [] }: PageBarProps) {
           <nav aria-label="On this page" className="-mx-1 flex min-w-0 items-center gap-3 lg:flex-1 lg:justify-end">
             <span className="hidden shrink-0 text-sm font-semibold text-ink xl:inline">On this page</span>
             <ul ref={listRef} className="relative flex gap-1 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {/* Highlight behind the current link; it slides from one link to the next. */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute left-0 top-0 rounded-full bg-primary transition-[transform,width,opacity] duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none",
+                  pill ? "opacity-100" : "opacity-0",
+                )}
+                style={pill && { transform: `translate(${pill.left}px, ${pill.top}px)`, width: pill.width, height: pill.height }}
+              />
               {sections.map((section) => {
                 const active = section.id === activeId;
                 return (
-                  <li key={section.id} className="shrink-0">
+                  <li key={section.id} className="relative shrink-0">
                     <a
                       href={`#${section.id}`}
                       aria-current={active ? "location" : undefined}
                       className={cn(
-                        "block rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors",
+                        "block rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors duration-300",
                         active
-                          ? "border-primary bg-primary text-white"
+                          ? "border-transparent text-white"
                           : "border-line-strong/50 text-primary hover:border-primary hover:bg-mist",
                       )}
                     >

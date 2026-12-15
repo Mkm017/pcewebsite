@@ -16,6 +16,7 @@ export { Icon, type IconName } from "./Icon";
 export { IconBadge } from "./IconBadge";
 export { Logo } from "./Logo";
 export { MediaCard } from "./MediaCard";
+export { Portrait, initials } from "./Portrait";
 export { Motto } from "./Motto";
 export { SearchBox } from "./SearchBox";
 export { Section, type SectionBackground } from "./Section";

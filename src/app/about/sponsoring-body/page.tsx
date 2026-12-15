@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/layout";
-import { Button, Card, Container, Icon, IconBadge, Section, SectionHeading, StatCard } from "@/components/ui";
-import { images } from "@/lib/images";
-import { LearnMoreButton } from "./LearnMoreButton";
+import { CtaBanner } from "@/components/sections";
+import { Button, Icon, Portrait, Section, SectionHeading } from "@/components/ui";
+import { cn } from "@/lib/cn";
 import {
   aboutSes,
   institutionsUnderSes,
   leadershipMessages,
   scholarshipsUnderSes,
-  sesBanner,
+  sesFounded,
   sesMission,
   sesVision,
   sponsoringBodyCta,
@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: "Sponsoring Body",
   description:
-    "Shanti Education Society (SES) — the sponsoring body behind Poornima College of Engineering, Poornima Institute of Engineering & Technology, and Poornima University.",
+    "Shanti Education Society (SES), the sponsoring body of Poornima College of Engineering, Poornima Institute of Engineering & Technology and Poornima University.",
 };
 
 export default function SponsoringBodyPage() {
@@ -33,229 +33,208 @@ export default function SponsoringBodyPage() {
           { label: "Sponsoring Body", href: "/about/sponsoring-body" },
         ]}
         sections={[
-          { id: "shanti-education-society", label: "Shanti Education Society" },
-          { id: "about-ses", label: "About SES" },
-          { id: "our-foundation", label: "Our Foundation" },
-          { id: "words-of-wisdom", label: "Words of Wisdom" },
+          { id: "society", label: "The society" },
+          { id: "institutions", label: "Institutions" },
+          { id: "vision", label: "Vision and mission" },
+          { id: "scholarships", label: "Scholarships" },
+          { id: "messages", label: "Words of wisdom" },
         ]}
         image={sponsoringBodyHero.image}
         imageAlt={sponsoringBodyHero.imageAlt}
       />
 
-      {/* Shanti Education Society Banner + 4 Stats matching reference page top section */}
-      <section id="shanti-education-society" className="relative bg-primary-dark bg-dots py-14 text-white md:py-[4.5rem]">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-bold text-white sm:text-4xl lg:text-5xl">{sesBanner.title}</h2>
-            <p className="mt-4 text-base leading-relaxed text-white/85 md:text-lg">{sesBanner.description}</p>
-          </div>
-          <div className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {sesBanner.stats.map((stat) => (
-              <div key={stat.label} className="rounded-lg border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
-                <StatCard {...stat} tone="dark" />
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* About Shanti Education Society — Split Section (image left, content right on desktop) */}
-      <Section id="about-ses" background="white">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="lg:order-2">
+      {/* The society: its story beside a photo, then its figures as one ruled row. */}
+      <Section id="society" background="white">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
             <p className="mb-2 text-sm font-semibold text-accent">{aboutSes.subtitle}</p>
-            <SectionHeading title={aboutSes.title} align="left" className="mb-6" />
-
-            <div className="space-y-5 text-base leading-relaxed text-ink/85">
-              <p>
-                Founded in 1999,{" "}
-                <span className="rounded bg-primary/10 px-1.5 py-0.5 font-semibold text-primary">
-                  {aboutSes.highlightPhrase}
-                </span>{" "}
-                is a renowned non-profit organization based in Jaipur, Rajasthan, dedicated to promoting excellence in
-                education. SES was established with the vision of transforming young minds into responsible citizens and
-                skilled professionals who can contribute meaningfully to society.
+            <SectionHeading title={aboutSes.title} align="left" className="mb-5" />
+            <p className="font-heading text-xl leading-relaxed text-ink md:text-2xl md:leading-relaxed">{aboutSes.tagline}</p>
+            {aboutSes.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="mt-5 leading-relaxed text-muted">
+                {paragraph}
               </p>
-              <p>{aboutSes.paragraphs[1]}</p>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              {aboutSes.badges.map((badge) => (
-                <span
-                  key={badge.label}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-mist px-4 py-2 text-sm font-medium text-primary"
-                >
-                  <Icon name={badge.icon} className="size-4 text-accent" />
-                  {badge.label}
-                </span>
-              ))}
-            </div>
-
-            <div className="mt-8">
-              <Button href={aboutSes.exploreMoreHref} external variant="primary" size="md">
-                Explore More
-              </Button>
-            </div>
+            ))}
+            <Button href={aboutSes.exploreMoreHref} external variant="primary" trailingIcon="external" className="mt-8">
+              Explore more
+            </Button>
           </div>
 
-          <div className="relative lg:order-1">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-mist shadow-card">
-              <Image
-                src={aboutSes.image}
-                alt={aboutSes.imageAlt}
-                fill
-                unoptimized
-                sizes="(min-width: 1024px) 46vw, 100vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-x-4 bottom-4 rounded-lg border border-line bg-white/95 px-4 py-3 shadow-card backdrop-blur-sm">
-                <p className="text-sm font-semibold text-primary">{aboutSes.imageCaption}</p>
-              </div>
+          <figure className="relative">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-mist shadow-card">
+              <Image src={aboutSes.image} alt={aboutSes.imageAlt} fill sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
             </div>
-          </div>
+            <figcaption className="absolute -bottom-5 left-5 flex items-center gap-3 rounded-lg border border-line bg-white px-4 py-3 text-sm font-semibold text-primary shadow-card">
+              <Icon name="award" className="size-5 shrink-0 text-accent" />
+              {aboutSes.imageCaption}
+            </figcaption>
+          </figure>
         </div>
-      </Section>
 
-      {/* Our Foundation — 2x2 Grid (Vision, Mission, Institutions Under SES, Scholarships and Financial Assistance) */}
-      <Section id="our-foundation" background="muted">
-        <SectionHeading
-          title="Our Foundation"
-          description="Discover the pillars that make Shanti Education Society a beacon of educational excellence"
-        />
-
-        <div className="grid items-stretch gap-6 lg:grid-cols-2">
-          <Card className="flex h-full flex-col p-6 sm:p-8">
-            <div className="mb-5 flex items-center gap-4">
-              <IconBadge name="lightbulb" tone="solid" />
-              <h3 className="text-xl font-bold text-ink">Vision</h3>
-            </div>
-            <p className="leading-relaxed text-muted">{sesVision}</p>
-          </Card>
-
-          <Card className="flex h-full flex-col p-6 sm:p-8">
-            <div className="mb-5 flex items-center gap-4">
-              <IconBadge name="rocket" tone="solid" />
-              <h3 className="text-xl font-bold text-ink">Mission</h3>
-            </div>
-            <p className="leading-relaxed text-muted">{sesMission}</p>
-          </Card>
-
-          <Card className="flex h-full flex-col p-6 sm:p-8">
-            <div className="mb-5 flex items-center gap-4">
-              <IconBadge name="building" tone="solid" />
-              <h3 className="text-xl font-bold text-ink">Institutions Under SES</h3>
-            </div>
-            <ul className="space-y-3 leading-relaxed text-muted">
-              {institutionsUnderSes.map((inst) => (
-                <li key={inst.name} className="flex items-start gap-3">
-                  <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-primary" />
-                  <span>
-                    <strong className="text-ink">{inst.name}</strong> {inst.description}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Card>
-
-          <Card className="flex h-full flex-col p-6 sm:p-8">
-            <div className="mb-5 flex items-center gap-4">
-              <IconBadge name="award" tone="solid" />
-              <h3 className="text-xl font-bold text-ink">Scholarships and Financial Assistance</h3>
-            </div>
-            <div className="space-y-4 leading-relaxed text-muted">
-              <p>
-                SES is deeply committed to rewarding academic excellence and encouraging merit through a variety of{" "}
-                <span className="font-semibold text-primary">scholarship programs</span>, including:
-              </p>
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                {scholarshipsUnderSes.items.map((item) => (
-                  <div key={item} className="flex items-center gap-2 text-sm text-ink">
-                    <Icon name="award" className="size-4 shrink-0 text-accent" />
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="rounded-lg border-l-4 border-l-primary bg-mist p-3.5 text-sm text-ink/90">
-                {scholarshipsUnderSes.note}
-              </p>
-            </div>
-          </Card>
-        </div>
-      </Section>
-
-      {/* Words of Wisdom — Leadership Messages */}
-      <Section id="words-of-wisdom" background="white">
-        <SectionHeading
-          title="Words of Wisdom"
-          description="Discover the vision, values, and aspirations that guide Poornima Institute through the inspiring messages from our esteemed leadership. These words reflect our commitment to excellence, innovation, and holistic development."
-        />
-
-        <div className="space-y-10">
-          {leadershipMessages.map((leader, index) => (
-            <Card
-              key={leader.id}
-              className={index % 2 === 0 ? "p-6 sm:p-8 lg:p-10" : "bg-mist/60 p-6 sm:p-8 lg:p-10"}
+        <dl className="mt-16 grid grid-cols-2 border-y border-line lg:grid-cols-4">
+          {aboutSes.stats.map((stat, i) => (
+            <div
+              key={stat.label}
+              className={cn(
+                "flex items-center gap-4 px-2 py-6 sm:px-6",
+                i % 2 === 1 && "border-l border-line",
+                i >= 2 && "border-t border-line lg:border-t-0",
+                i === 2 && "lg:border-l",
+              )}
             >
-              <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-center">
-                <div className="relative size-24 shrink-0 overflow-hidden rounded-lg border border-line bg-mist shadow-card">
-                  <Image
-                    src={leader.image}
-                    alt={leader.name}
-                    fill
-                    sizes="96px"
-                    className="object-cover"
-                  />
-                </div>
+              <span className="hidden size-12 shrink-0 items-center justify-center rounded-full bg-accent/8 text-accent sm:inline-flex">
+                <Icon name={stat.icon} className="size-5" />
+              </span>
+              <div className="flex flex-col-reverse">
+                <dt className="text-sm text-muted">{stat.label}</dt>
+                <dd className="font-heading text-3xl leading-tight font-bold text-primary tabular-nums">{stat.value}</dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      {/* A family tree: the Society at the root, joined to each institution it founded. */}
+      <Section id="institutions" background="muted">
+        <SectionHeading
+          title="Institutions under SES"
+          description="Three institutions, each founded and sponsored by the Society. Poornima College of Engineering was the first."
+          className="mb-12"
+        />
+
+        <div className="mx-auto max-w-md rounded-lg bg-primary-dark bg-dots p-6 text-center text-white shadow-card-hover">
+          <p className="font-heading text-4xl font-bold">SES</p>
+          <p className="mt-1 font-heading text-lg">Shanti Education Society</p>
+          <p className="mt-3 text-sm text-white/70">
+            Founded {sesFounded.year} in {sesFounded.place}. {sesFounded.type}.
+          </p>
+        </div>
+
+        <ol className="relative mt-10 grid gap-10 lg:grid-cols-3 lg:gap-6">
+          {/* The branch joining the three cards (desktop); each card's own stem rises to it. */}
+          <span aria-hidden="true" className="absolute -top-10 left-1/2 hidden h-10 w-0.5 -translate-x-1/2 bg-line-strong lg:block" />
+          <span aria-hidden="true" className="absolute top-0 right-[calc((100%-3rem)/6)] left-[calc((100%-3rem)/6)] hidden h-0.5 bg-line-strong lg:block" />
+          {institutionsUnderSes.map((item) => (
+            <li
+              key={item.short}
+              className={cn(
+                "relative flex flex-col rounded-lg border bg-white p-6 shadow-card lg:mt-10",
+                item.current ? "border-brand-red ring-1 ring-brand-red" : "border-line",
+              )}
+            >
+              <span aria-hidden="true" className="absolute bottom-full left-1/2 h-10 w-0.5 -translate-x-1/2 bg-line-strong" />
+              <div className="flex items-start justify-between gap-4">
+                <p className="font-heading text-5xl leading-none font-bold text-primary">{item.short}</p>
+                <span
+                  className={cn(
+                    "rounded-full px-3 py-1 text-sm font-semibold tabular-nums",
+                    item.current ? "bg-brand-red text-white" : "bg-mist text-primary",
+                  )}
+                >
+                  Est. {item.year}
+                </span>
+              </div>
+              <h3 className="mt-4 font-heading text-xl leading-snug font-semibold text-ink">{item.name}</h3>
+              <p className="mt-2 flex-1 leading-relaxed text-muted">{item.description}</p>
+              {item.current && (
+                <p className="mt-5 flex items-center gap-2 border-t border-line pt-4 text-sm font-semibold text-accent">
+                  <Icon name="mapPin" className="size-4" /> You are on this college&apos;s website
+                </p>
+              )}
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="vision" background="white">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <figure>
+            <figcaption className="text-sm font-semibold text-accent">Vision</figcaption>
+            <blockquote className="mt-4 border-l-4 border-brand-red pl-6 font-heading text-2xl leading-snug text-primary md:text-3xl md:leading-snug">
+              {sesVision}
+            </blockquote>
+          </figure>
+          <div className="lg:pt-9">
+            <h2 className="text-sm font-semibold text-accent">Mission</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink/85">{sesMission}</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="scholarships" background="muted">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div>
+            <SectionHeading title="Scholarships and financial assistance" align="left" description={scholarshipsUnderSes.intro} className="mb-5" />
+            <p className="leading-relaxed text-muted">{scholarshipsUnderSes.note}</p>
+          </div>
+          <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+            {scholarshipsUnderSes.items.map((item) => (
+              <li key={item.title} className="flex items-center gap-4 bg-white p-5">
+                <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-accent/8 text-accent">
+                  <Icon name={item.icon} className="size-5" />
+                </span>
+                <span className="font-heading text-lg leading-snug font-semibold text-primary">{item.title}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      {/* Messages: the author stays in view on the left while the letter is read on the right. */}
+      <Section id="messages" background="white">
+        <SectionHeading
+          title="Words of wisdom"
+          description="The vision, values and aspirations that guide Poornima College of Engineering, in the words of its leadership."
+          className="mb-12"
+        />
+        <div className="space-y-14">
+          {leadershipMessages.map((message) => (
+            <article
+              key={message.id}
+              aria-labelledby={`${message.id}-title`}
+              className="grid gap-8 border-t-4 border-primary pt-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14"
+            >
+              <header className="flex items-center gap-5 lg:sticky lg:top-[calc(var(--header-h,0px)+var(--pagebar-h,0px)+1.5rem)] lg:flex-col lg:items-start lg:self-start">
+                {/* No portrait yet, so the Portrait shows initials. */}
+                <Portrait name={message.name} className="size-24 text-3xl ring-4 ring-mist lg:size-28" />
                 <div>
-                  <h3 className="font-heading text-2xl font-bold text-primary lg:text-3xl">{leader.title}</h3>
-                  <p className="mt-1 text-lg font-semibold text-accent">{leader.name}</p>
-                  <p className="text-sm text-muted">{leader.position}</p>
+                  <h3 id={`${message.id}-title`} className="text-sm font-semibold text-accent">
+                    {message.title}
+                  </h3>
+                  <p className="mt-1 font-heading text-2xl leading-tight font-bold text-primary">{message.name}</p>
+                  <p className="mt-1 text-sm text-muted">{message.position}</p>
                 </div>
-              </div>
+              </header>
 
-              <div className="space-y-4 text-[0.9375rem] leading-relaxed text-ink/85">
-                {leader.paragraphs.map((paragraph, pIndex) => (
-                  <p key={`${leader.id}-${pIndex}`}>{paragraph}</p>
-                ))}
-              </div>
-
-              <div className="mt-8 flex justify-end border-t border-line pt-6">
-                <div className="rounded-lg bg-primary-dark px-5 py-2.5 text-right text-xs font-semibold tracking-wide text-white">
-                  {leader.signature.map((line) => (
-                    <div key={line}>{line}</div>
+              <div className="max-w-3xl">
+                <Icon name="quote" className="size-10 text-brand-red/30" />
+                <div className="mt-3 space-y-5 leading-relaxed text-ink/85">
+                  {message.paragraphs.map((paragraph, i) => (
+                    <p key={paragraph} className={i === 0 ? "text-lg leading-relaxed text-ink" : undefined}>
+                      {paragraph}
+                    </p>
                   ))}
                 </div>
+                <p className="mt-8 border-t border-line pt-5 text-right font-heading text-sm font-semibold tracking-wide text-primary">
+                  {message.signature.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </p>
               </div>
-            </Card>
+            </article>
           ))}
         </div>
       </Section>
 
-      {/* Join Our Educational Journey CTA: Learn More navigates to About PCE; Join Alumni Network is non-functional */}
-      <section className="bg-white py-16">
-        <Container>
-          <div className="relative overflow-hidden rounded-lg bg-primary-dark bg-dots text-white">
-            <div className="px-6 py-10 md:w-[58%] md:px-12 md:py-12">
-              <h2 className="text-2xl font-bold md:text-3xl">{sponsoringBodyCta.title}</h2>
-              <p className="mt-2 text-white/80">{sponsoringBodyCta.description}</p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <LearnMoreButton href={sponsoringBodyCta.primaryAction.href}>
-                  {sponsoringBodyCta.primaryAction.label}
-                </LearnMoreButton>
-                <Button variant="outlineLight" aria-disabled="true">
-                  {sponsoringBodyCta.secondaryLabel}
-                </Button>
-              </div>
-            </div>
-            <div className="absolute inset-y-0 right-0 hidden w-[40%] md:block">
-              <div aria-hidden="true" className="absolute inset-0 -translate-x-2 bg-brand-red clip-slant" />
-              <div className="absolute inset-0 bg-primary clip-slant">
-                <Image src={images.hero.plaza} alt="" fill sizes="40vw" className="object-cover" />
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <CtaBanner
+        variant="standalone"
+        title={sponsoringBodyCta.title}
+        description={sponsoringBodyCta.description}
+        primaryAction={sponsoringBodyCta.primaryAction}
+        secondaryAction={sponsoringBodyCta.secondaryAction}
+      />
     </>
   );
 }

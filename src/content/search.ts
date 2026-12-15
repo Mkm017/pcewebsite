@@ -1,3 +1,4 @@
+import { officers } from "@/content/administration";
 /**
  * Site search index, built at build time from the same content the pages render,
  * so a new programme or section becomes searchable without extra work.
@@ -10,13 +11,48 @@ import { programs } from "@/content/programs";
 import type { SearchEntry } from "@/types/content";
 
 const pages: SearchEntry[] = [
+  {
+    title: "Management Team",
+    description: "Principal, officers, coordinators and heads of department",
+    href: "/about/management-team",
+    category: "About",
+    keywords: ["hod", "head of department", "coordinator", "faculty", "management", "staff"],
+  },
+  {
+    title: "Administration",
+    description: "The college's officers and their profiles",
+    href: "/administration",
+    category: "Pages",
+    keywords: ["officers", "office", "principal", "registrar", "proctor", "examination"],
+  },
+  {
+    title: "NEP 2020",
+    description: "National Education Policy 2020 at PCE: credits, IKS, NEP SAARTHI",
+    href: "/administration/nep-2020",
+    category: "Administration",
+    keywords: ["national education policy", "nep", "iks", "indian knowledge system", "saarthi", "regional language", "mooc"],
+  },
+  {
+    title: "Outcome-Based Education (OBE)",
+    description: "Course, programme and programme-specific outcomes",
+    href: "/administration/obe",
+    category: "Administration",
+    keywords: ["obe", "outcomes", "po", "pso", "co", "peo", "nba", "washington accord"],
+  },
+  ...officers.map((officer) => ({
+    title: officer.office,
+    description: `${officer.name}, ${officer.designation}`,
+    href: `/administration/${officer.slug}`,
+    category: "Administration",
+    keywords: [officer.name, officer.designation],
+  })),
   { title: "Home", description: "Poornima College of Engineering homepage", href: "/", category: "Pages", keywords: ["pce", "poornima"] },
   {
     title: "About PCE",
-    description: "History, vision, leadership and accreditation of the college",
+    description: "Profile, vision, programmes, research, campus, placements, awards and leadership",
     href: "/about",
     category: "Pages",
-    keywords: ["history", "established", "2000", "college"],
+    keywords: ["history", "established", "2000", "college", "profile", "nep", "patents", "mou", "campus", "placements", "awards"],
   },
   { title: "Vision and mission", description: "What PCE aims to be and how", href: "/about#vision", category: "About", keywords: ["goals", "values"] },
   {
@@ -94,6 +130,20 @@ const pages: SearchEntry[] = [
     href: "/about/annual-report",
     category: "About",
     keywords: ["report", "2025-26", "achievements", "results", "pdf"],
+  },
+  {
+    title: "Sponsoring body",
+    description: "Shanti Education Society, which founded PCE and runs the Poornima group",
+    href: "/about/sponsoring-body",
+    category: "About",
+    keywords: ["ses", "shanti education society", "society", "trust", "poornima group", "scholarship", "chairman"],
+  },
+  {
+    title: "Board of Governors",
+    description: "Members of the Board of Governors, its office order, and past Governing Councils",
+    href: "/about/board-of-governors",
+    category: "About",
+    keywords: ["bog", "governing council", "gc", "members", "office order", "management", "governance"],
   },
   { title: "Map and directions", description: "Find the campus in Sitapura, Jaipur", href: "/contact#map", category: "Contact", keywords: ["address", "location", "route", "sitapura", "jaipur", "riico"] },
 ];

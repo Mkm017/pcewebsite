@@ -14,16 +14,8 @@ const isImage = (doc: DriveDocument) => /\.(jpe?g|png|webp)$/i.test(doc.file ?? 
  * Every group has an id, so the page bar can link straight to it.
  */
 export function DocumentLibrary({ groups, background = "white" }: DocumentLibraryProps) {
-  const pending = groups.some((group) => group.documents.some((doc) => !doc.drive));
-
   return (
     <Section background={background}>
-      {pending && (
-        <p className="mb-10 flex items-start gap-3 rounded-lg border border-line bg-mist px-5 py-4 text-sm leading-relaxed text-muted">
-          <Icon name="info" className="mt-0.5 size-4 shrink-0 text-primary" />
-          The original documents are being uploaded. Grey buttons become active as each file is added.
-        </p>
-      )}
       <div className="divide-y divide-line">
         {groups.map((group) => (
           <section

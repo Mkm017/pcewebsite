@@ -26,6 +26,14 @@ export const images = {
   about: {
     attributesWheel: "/images/about/attributes-wheel.png",
   },
+  /** Portraits of the college's officers, about 220 x 250 px: show them small. */
+  people: {
+    principal: "/images/people/principal.jpg",
+    vicePrincipal: "/images/people/vice-principal.jpg",
+    iqacCoordinator: "/images/people/iqac-coordinator.jpg",
+    chiefProctor: "/images/people/chief-proctor.jpg",
+    controllerOfExamination: "/images/people/controller-of-examination.jpg",
+  },
   // TEMPORARY (PIET): replace with PCE photos.
   facilities: {
     labs: piet("fc/Labs.jpg"),

@@ -156,5 +156,8 @@ export interface Milestone {
     description: string;
     /** In-page anchor or page with the supporting documents. */
     href?: string;
+    /** Kind of milestone, shown as a label and an icon on its card (e.g. "Accreditation and Rankings"). */
+    tag?: string;
+    icon?: IconName;
   }[];
 }
