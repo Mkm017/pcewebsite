@@ -21,9 +21,9 @@ export const mainNav: NavItem[] = [
     href: "/about",
     icon: "info",
     children: [
-      { label: "Sponsoring Body", href: "#", group: "Governance" },
-      { label: "Board of Governors", href: "#", group: "Governance" },
-      { label: "About PCE", href: "/about", group: "The college" },
+      { label: "Sponsoring Body", href: "/about/sponsoring-body", group: "Governance" },
+      { label: "Board of Governors", href: "/about/board-of-governors", group: "Governance" },
+      { label: "About PCE", href: "/about/about-pce", group: "The college" },
       { label: "Organogram", href: "/about/organogram", group: "Governance", hint: "Organisation chart" },
       { label: "Management Team", href: "/about#leadership", group: "Governance" },
       { label: "Recognitions & Approvals", href: "/about/recognitions", group: "The college" },
