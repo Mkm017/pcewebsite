@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Feature } from "@/types/content";
 import { Card } from "./Card";
+import { Icon } from "./Icon";
 import { IconBadge } from "./IconBadge";
 
 interface FeatureCardProps extends Feature {
@@ -34,7 +35,8 @@ export function FeatureCard({ title, description, icon, href, layout = "stacked"
   }
 
   return (
-    <Card href={href} className={cn("p-6 sm:p-7", className)}>
+    <Card href={href} className={cn("relative h-full border-t-[3px] border-t-primary p-6 sm:p-7", className)}>
+      <Icon name={icon} strokeWidth={1} className="pointer-events-none absolute -right-4 -top-4 size-28 text-primary/[0.08]" />
       <IconBadge name={icon} tone="solid" className="mb-5" />
       <h3 className="text-xl font-semibold text-ink">{title}</h3>
       <p className="mt-2 leading-relaxed text-muted">{description}</p>

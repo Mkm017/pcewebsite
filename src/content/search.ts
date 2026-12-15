@@ -74,6 +74,27 @@ const pages: SearchEntry[] = [
     category: "Pages",
     keywords: ["phone", "email", "call", "enquiry", "query", "help", "fees", "hostel"],
   },
+  {
+    title: "Organogram",
+    description: "How the college is governed: Board of Governors, Director's office, bodies and cells",
+    href: "/about/organogram",
+    category: "About",
+    keywords: ["organisation chart", "structure", "governance", "board of governors", "registrar", "dean", "hod", "iqac"],
+  },
+  {
+    title: "Recognitions and approvals",
+    description: "UGC autonomy, AICTE approvals, RTU affiliation, NAAC, rankings and certificates",
+    href: "/about/recognitions",
+    category: "About",
+    keywords: ["aicte", "ugc", "rtu", "affiliation", "approval", "naac", "qs i-gauge", "iic", "idea lab", "certificate", "autonomous"],
+  },
+  {
+    title: "Annual report",
+    description: "The college's annual report, to read online or download",
+    href: "/about/annual-report",
+    category: "About",
+    keywords: ["report", "2025-26", "achievements", "results", "pdf"],
+  },
   { title: "Map and directions", description: "Find the campus in Sitapura, Jaipur", href: "/contact#map", category: "Contact", keywords: ["address", "location", "route", "sitapura", "jaipur", "riico"] },
 ];
 

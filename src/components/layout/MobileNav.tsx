@@ -2,9 +2,9 @@
 
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Button, Icon, SmartLink } from "@/components/ui";
+import { Button, SmartLink } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import { isNavItemActive } from "@/lib/navigation";
+import { groupNavLinks, isNavItemActive } from "@/lib/navigation";
 import type { NavItem } from "@/types/content";
 
 interface MobileNavProps {
@@ -61,25 +61,31 @@ export function MobileNav({ items, activePath }: MobileNavProps) {
                 <li key={item.label}>
                   <details className="group" open={active}>
                     <summary className={cn(rowClasses(active), "cursor-pointer list-none")}>
-                      {item.icon && <Icon name={item.icon} className="size-4 opacity-80" />}
                       {item.label}
                       <ChevronDown className="ml-auto size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
                     </summary>
-                    <ul className="mb-3 ml-10 space-y-1 border-l border-white/20 pl-4">
-                      {item.children.map((child) => (
-                        <li key={child.label}>
-                          <SmartLink href={child.href} external={child.external} onClick={close} className="block py-2 text-white/85">
-                            {child.label}
-                          </SmartLink>
-                        </li>
+                    <div className="mb-4 ml-3 space-y-4 border-l border-white/20 pl-4">
+                      {groupNavLinks(item.children).map((group) => (
+                        <div key={group.title ?? "links"}>
+                          {group.title && <p className="text-sm font-bold text-white">{group.title}</p>}
+                          <ul>
+                            {group.links.map((link) => (
+                              <li key={link.label}>
+                                <SmartLink href={link.href} external={link.external} onClick={close} className="block py-2 leading-snug text-white/85">
+                                  {link.label}
+                                  {link.hint && <span className="block text-sm text-white/60">{link.hint}</span>}
+                                </SmartLink>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       ))}
-                    </ul>
+                    </div>
                   </details>
                 </li>
               ) : (
                 <li key={item.label}>
                   <SmartLink href={item.href} onClick={close} aria-current={active ? "page" : undefined} className={rowClasses(active)}>
-                    {item.icon && <Icon name={item.icon} className="size-4 opacity-80" />}
                     {item.label}
                   </SmartLink>
                 </li>

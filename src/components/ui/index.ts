@@ -8,6 +8,8 @@ export { Card } from "./Card";
 export { Carousel } from "./Carousel";
 export { CheckList } from "./CheckList";
 export { Container } from "./Container";
+export { DocumentActions } from "./DocumentActions";
+export { DocumentViewer } from "./DocumentViewer";
 export { FeatureCard } from "./FeatureCard";
 export { SelectField, TextAreaField, TextField } from "./FormField";
 export { Icon, type IconName } from "./Icon";

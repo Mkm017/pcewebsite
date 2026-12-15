@@ -13,7 +13,7 @@ export function Placements({ id, title, description, stats, recruiters, backgrou
   return (
     <Section id={id} background={background}>
       <SectionHeading title={title} description={description} />
-      <div className="mb-14 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+      <div className="mb-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {stats.map((stat) => (
           <StatCard key={stat.label} {...stat} />
         ))}

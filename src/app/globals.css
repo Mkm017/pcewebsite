@@ -33,6 +33,8 @@
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-progress: progress var(--duration, 6s) linear forwards;
+  /* Content swapped in by a control (timeline year): rises into place. */
+  --animate-fade-up: fade-up 0.4s ease-out both;
 
   @keyframes progress {
     from {
@@ -40,6 +42,13 @@
     }
     to {
       transform: scaleX(1);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
     }
   }
 
@@ -56,6 +65,11 @@
 /* Navigation bar: deep indigo with a gentle same-hue shift, like the reference site's nav. */
 @utility bg-nav {
   background-image: linear-gradient(135deg, #2d2f7c 0%, #1f2060 100%);
+}
+
+/* Slanted left edge for photos beside dark panels, echoing the group site's slanted frames. */
+@utility clip-slant {
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
 }
 
 /* Subtle dot texture for dark panels (decorative, not a colour gradient). */

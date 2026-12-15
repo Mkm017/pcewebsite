@@ -13,8 +13,8 @@ export function AnnouncementTicker({ label = "Announcements", items }: Announcem
   const loop = [...items, ...items];
 
   return (
-    <section aria-label={label} className="flex items-stretch bg-primary-dark text-white">
-      <p className="flex shrink-0 items-center gap-2 bg-accent px-4 py-3.5 text-sm font-semibold md:px-6">
+    <section aria-label={label} className="flex items-stretch border-b border-line bg-mist-deep text-ink">
+      <p className="flex shrink-0 items-center gap-2 bg-primary px-4 py-3.5 text-sm font-semibold text-white md:px-6">
         <Megaphone className="size-4" aria-hidden="true" />
         <span className="hidden sm:inline">{label}</span>
       </p>
@@ -34,8 +34,9 @@ export function AnnouncementTicker({ label = "Announcements", items }: Announcem
           ))}
         </ul>
       </div>
-      <div className="hidden shrink-0 items-center px-4 md:flex">
-        <Button href="/contact" variant="light" size="sm">
+      {/* Right padding keeps the button clear of the floating contact buttons. */}
+      <div className="hidden shrink-0 items-center pl-4 pr-20 md:flex">
+        <Button href="/contact" variant="secondary" size="sm">
           Enquire Now
         </Button>
       </div>

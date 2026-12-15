@@ -37,9 +37,9 @@ export function FeatureGrid({
     <Section id={id} background={background}>
       <SectionHeading title={title} description={description} />
       {stats && (
-        <div className="mb-12 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+        <div className="mb-6 grid grid-cols-2 gap-x-6 gap-y-8 rounded-lg bg-nav px-6 py-8 sm:px-10 lg:grid-cols-4">
           {stats.map((stat) => (
-            <StatCard key={stat.label} {...stat} />
+            <StatCard key={stat.label} {...stat} tone="dark" />
           ))}
         </div>
       )}
@@ -48,7 +48,7 @@ export function FeatureGrid({
           <FeatureCard key={feature.title} {...feature} />
         ))}
       </div>
-      {footer && <div className="mt-16">{footer}</div>}
+      {footer && <div className="mt-6">{footer}</div>}
     </Section>
   );
 }

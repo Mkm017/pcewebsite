@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout";
 import { CtaBanner, FeatureGrid, SplitSection, Testimonials } from "@/components/sections";
 import { CheckList, Section, SectionHeading } from "@/components/ui";
+import { siteConfig } from "@/config/site";
 import { accreditations, attributes, coreValues, leaders, mission, vision } from "@/content/about";
 import { aboutSummary } from "@/content/home";
 import { images } from "@/lib/images";
@@ -84,6 +85,7 @@ export default function AboutPage() {
         variant="standalone"
         title="Admissions for 2027–28 are open"
         description="Check eligibility, see the four steps to apply, or talk to the admissions office."
+        note={`REAP code ${siteConfig.reapCode}`}
         primaryAction={{ label: "See how to apply", href: "/admissions" }}
         secondaryAction={{ label: "Contact admissions", href: "/contact" }}
       />

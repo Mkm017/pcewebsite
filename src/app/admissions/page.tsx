@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout";
 import { CtaBanner, FeatureGrid, ProcessSteps } from "@/components/sections";
 import { CheckList, Section, SectionHeading } from "@/components/ui";
+import { siteConfig } from "@/config/site";
 import { admissionSteps, documentsRequired, eligibility } from "@/content/admissions";
 import { images } from "@/lib/images";
 
@@ -30,6 +31,7 @@ export default function AdmissionsPage() {
         title="How to apply"
         description="Four steps from enquiry to a confirmed seat."
         steps={admissionSteps}
+        note={`REAP code for PCE: ${siteConfig.reapCode}`}
       />
 
       <FeatureGrid

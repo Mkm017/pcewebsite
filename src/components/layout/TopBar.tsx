@@ -19,6 +19,7 @@ export function TopBar() {
             <Mail className="size-3.5" aria-hidden="true" />
             {email}
           </a>
+          <span>REAP code {siteConfig.reapCode}</span>
         </div>
 
         <div className="flex items-center gap-5">

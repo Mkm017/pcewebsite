@@ -11,9 +11,18 @@ export interface NavLink {
   external?: boolean;
 }
 
+export interface NavChild extends NavLink {
+  /** One-line explanation, mainly for short forms ("NIRF", "SEDG Cell"). */
+  hint?: string;
+  /** Heading this link is listed under in the dropdown. Links sharing a group form one column. */
+  group?: string;
+}
+
 export interface NavItem extends NavLink {
   icon?: IconName;
-  children?: NavLink[];
+  /** Shown under the section title in the dropdown. */
+  summary?: string;
+  children?: NavChild[];
 }
 
 export interface LinkGroup {
@@ -77,6 +86,7 @@ export interface Program {
   degree: string;
   duration: string;
   summary: string;
+  icon: IconName;
   image: string;
   highlights: string[];
   careers: string[];
@@ -107,4 +117,44 @@ export interface SearchEntry {
   category: string;
   /** Extra words people might type that don't appear in the title or description. */
   keywords?: string[];
+}
+
+/** A PDF or image kept on Google Drive and shown or offered for download on the site. */
+export interface DriveDocument {
+  title: string;
+  /** Academic or calendar year shown beside the title, e.g. "2024–25". */
+  year?: string;
+  /** Google Drive share link (or bare file id). Leave empty until the file is uploaded: the buttons show as "coming soon". */
+  drive?: string;
+  /** Name of the source file, so each entry can be matched to its upload. Not shown on the site. */
+  file?: string;
+}
+
+/** A titled set of documents, e.g. "AICTE approvals". */
+export interface DocumentGroup {
+  id: string;
+  title: string;
+  description: string;
+  icon: IconName;
+  documents: DriveDocument[];
+}
+
+/** One office or body on the organogram, with the units that sit under it. */
+export interface OrgUnit {
+  title: string;
+  /** Full name or role, shown under the title. */
+  note?: string;
+  icon?: IconName;
+  members?: string[];
+}
+
+/** One year on a timeline and what happened in it. */
+export interface Milestone {
+  year: string;
+  events: {
+    title: string;
+    description: string;
+    /** In-page anchor or page with the supporting documents. */
+    href?: string;
+  }[];
 }

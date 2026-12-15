@@ -16,7 +16,7 @@ interface SectionHeadingProps {
 export function SectionHeading({
   title,
   description,
-  align = "center",
+  align = "left",
   tone = "dark",
   as: Tag = "h2",
   size = "lg",

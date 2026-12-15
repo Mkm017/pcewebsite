@@ -22,9 +22,13 @@ export function PageHero({ title, description, breadcrumbs, sections, image = im
   return (
     <>
       <PageBar breadcrumbs={breadcrumbs} sections={sections} />
-      <section className="grid bg-primary-dark text-white lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <section className="grid overflow-hidden bg-primary-dark bg-dots text-white lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div className="relative aspect-[16/7] lg:order-2 lg:aspect-auto">
-          <Image src={image} alt={imageAlt} fill priority sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
+          {/* Red strip showing along the photo's slanted edge. */}
+          <div aria-hidden="true" className="absolute inset-0 hidden -translate-x-2.5 bg-brand-red clip-slant lg:block" />
+          <div className="absolute inset-0 bg-primary lg:clip-slant">
+            <Image src={image} alt={imageAlt} fill priority sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
+          </div>
         </div>
         <div className="flex flex-col justify-center px-4 py-10 sm:px-6 lg:min-h-80 lg:py-14 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-12">
           <span aria-hidden="true" className="mb-5 block h-1 w-10 bg-brand-red" />

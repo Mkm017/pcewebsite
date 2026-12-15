@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
-import { MediaCard, Section, SectionHeading } from "@/components/ui";
+import { MediaCard, Section, SectionHeading, type IconName } from "@/components/ui";
 import type { MediaItem } from "@/types/content";
 import type { SectionIntroProps } from "./types";
 
 export interface MediaGridItem extends MediaItem {
   badge?: ReactNode;
+  icon?: IconName;
+  note?: string;
 }
 
 interface MediaGridProps extends SectionIntroProps {
@@ -24,7 +26,7 @@ export function MediaGrid({ id, title, description, items, ctaLabel, footer, bac
           <MediaCard key={item.title} {...item} ctaLabel={ctaLabel} />
         ))}
       </div>
-      {footer && <div className="mt-12 flex justify-center">{footer}</div>}
+      {footer && <div className="mt-10">{footer}</div>}
     </Section>
   );
 }

@@ -42,10 +42,10 @@ export const aboutSummary = {
   ],
   image: images.campus.lawn,
   stats: [
-    { value: "25+", label: "Years of teaching engineering" },
-    { value: "250+", label: "Faculty members" },
-    { value: "5000+", label: "Students on campus" },
-    { value: "A+", label: "NAAC accreditation grade" },
+    { value: "25+", label: "Years of teaching engineering", icon: "calendarCheck" },
+    { value: "250+", label: "Faculty members", icon: "users" },
+    { value: "5000+", label: "Students on campus", icon: "graduation" },
+    { value: "A+", label: "NAAC accreditation grade", icon: "award" },
   ] satisfies Stat[],
 };
 

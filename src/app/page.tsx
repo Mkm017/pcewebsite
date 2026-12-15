@@ -11,6 +11,7 @@ import {
   SplitSection,
   Testimonials,
 } from "@/components/sections";
+import { siteConfig } from "@/config/site";
 import {
   aboutSummary,
   announcements,
@@ -24,6 +25,7 @@ import {
   testimonials,
   whyChoose,
 } from "@/content/home";
+import { images } from "@/lib/images";
 import { getProgramsByLevel, toProgramCard } from "@/content/programs";
 
 export default function HomePage() {
@@ -50,30 +52,6 @@ export default function HomePage() {
         <Motto {...motto} />
       </SplitSection>
 
-      <FeatureGrid
-        id="why-pce"
-        title="Why students choose PCE"
-        description="What sets the college apart, from accreditation to labs to placements."
-        stats={whyChoose.stats}
-        features={whyChoose.features}
-        footer={
-          <CtaBanner
-            title="Admissions for 2027–28 are open"
-            description="See eligibility and the four steps to apply, or talk to the admissions office."
-            primaryAction={{ label: "See how to apply", href: "/admissions" }}
-            secondaryAction={{ label: "Contact admissions", href: "/contact" }}
-          />
-        }
-      />
-
-      <Placements
-        id="placements"
-        title="Where our students are placed"
-        description="Companies that have recruited PCE graduates in recent placement seasons."
-        stats={placementStats}
-        recruiters={recruiters}
-      />
-
       <MediaGrid
         id="programs"
         title="Programmes"
@@ -88,6 +66,33 @@ export default function HomePage() {
         }
       />
 
+      <FeatureGrid
+        id="why-pce"
+        title="Why students choose PCE"
+        description="What sets the college apart, from accreditation to labs to placements."
+        stats={whyChoose.stats}
+        features={whyChoose.features}
+        background="muted"
+        footer={
+          <CtaBanner
+            title="Admissions for 2027–28 are open"
+            description="See eligibility and the four steps to apply, or talk to the admissions office."
+            note={`REAP code ${siteConfig.reapCode}`}
+            primaryAction={{ label: "See how to apply", href: "/admissions" }}
+            secondaryAction={{ label: "Contact admissions", href: "/contact" }}
+          />
+        }
+      />
+
+      <Placements
+        id="placements"
+        title="Where our students are placed"
+        description="Companies that have recruited PCE graduates in recent placement seasons."
+        stats={placementStats}
+        recruiters={recruiters}
+        background="white"
+      />
+
       <MediaGrid
         id="facilities"
         title="Campus life"
@@ -96,9 +101,9 @@ export default function HomePage() {
         background="muted"
       />
 
-      <Testimonials title="What students say" description="Students and alumni on their time at PCE." items={testimonials} />
+      <Testimonials title="What students say" description="Students and alumni on their time at PCE." items={testimonials} layout="grid" image={images.hero.lawn} />
 
-      <ContactSection background="white" />
+      <ContactSection background="muted" />
     </>
   );
 }

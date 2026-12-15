@@ -25,10 +25,10 @@ export function Footer() {
   const { contact } = siteConfig;
 
   return (
-    <footer className="bg-primary-dark text-white">
+    <footer className="border-t-4 border-brand-red bg-primary-dark text-white">
       <Container className="grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr_1fr]">
         <div>
-          <Logo size="md" tone="onDark" className="mb-6" />
+          <Logo tone="onDark" className="mb-6" />
           <ul className="space-y-3 text-white/80">
             <li className="flex gap-3">
               <MapPin className="mt-0.5 size-4 shrink-0 text-white/60" aria-hidden="true" />

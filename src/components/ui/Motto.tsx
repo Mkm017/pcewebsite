@@ -19,7 +19,6 @@ export function Motto({ text, lang, translation, className }: MottoProps) {
         </p>
         <p className="mt-1 font-heading text-lg font-semibold italic text-ink">{translation}</p>
       </blockquote>
-      <figcaption className="mt-1 text-sm text-muted">Motto on the PCE emblem</figcaption>
     </figure>
   );
 }

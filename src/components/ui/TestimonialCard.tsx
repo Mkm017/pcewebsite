@@ -19,13 +19,13 @@ export function TestimonialCard({ quote, name, meta, tone = "dark" }: Testimonia
     <figure
       className={cn(
         "flex h-full flex-col rounded-lg p-7",
-        dark ? "border border-white/10 bg-white/[0.06]" : "border border-line bg-white",
+        dark ? "border border-white/10 bg-white/[0.06]" : "border border-line bg-white shadow-card",
       )}
     >
-      <span aria-hidden="true" className={cn("font-heading text-5xl leading-none", dark ? "text-white/30" : "text-accent/40")}>
+      <span aria-hidden="true" className={cn("font-heading text-5xl leading-none", dark ? "text-white/30" : "text-brand-red")}>
         &ldquo;
       </span>
-      <blockquote className={cn("mt-2 flex-1 text-sm italic leading-relaxed", dark ? "text-white/90" : "text-muted")}>
+      <blockquote className={cn("mt-1 flex-1 text-base leading-relaxed", dark ? "text-white/90" : "text-ink")}>
         {quote}
       </blockquote>
       <figcaption className="mt-6 flex items-center gap-3">
@@ -39,7 +39,7 @@ export function TestimonialCard({ quote, name, meta, tone = "dark" }: Testimonia
         </span>
         <span>
           <span className={cn("block font-semibold", dark ? "text-white" : "text-ink")}>{name}</span>
-          <span className={cn("block text-xs", dark ? "text-white/70" : "text-muted")}>{meta}</span>
+          <span className={cn("block text-sm", dark ? "text-white/70" : "text-muted")}>{meta}</span>
         </span>
       </figcaption>
     </figure>

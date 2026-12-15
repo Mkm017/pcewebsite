@@ -1,34 +1,50 @@
+import Image from "next/image";
 import { Button, Container } from "@/components/ui";
+import { cn } from "@/lib/cn";
+import { images } from "@/lib/images";
 import type { NavLink } from "@/types/content";
 
 interface CtaBannerProps {
   title: string;
   description?: string;
+  /** Short fact applicants need at this point, e.g. the REAP code. */
+  note?: string;
   primaryAction: NavLink;
   secondaryAction?: NavLink;
+  image?: string;
   /** "inline" sits inside another section; "standalone" is a full section of its own. */
   variant?: "inline" | "standalone";
 }
 
-/** Call-to-action panel ("Ready to Start Your Journey?"): solid brand colour, copy left, actions right. */
-export function CtaBanner({ title, description, primaryAction, secondaryAction, variant = "inline" }: CtaBannerProps) {
+/** Call-to-action panel: copy and actions on deep indigo, a campus photo with a slanted edge beside it. */
+export function CtaBanner({
+  title,
+  description,
+  note,
+  primaryAction,
+  secondaryAction,
+  image = images.hero.plaza,
+  variant = "inline",
+}: CtaBannerProps) {
   const panel = (
-    <div className="relative overflow-hidden rounded-lg bg-primary-dark bg-dots px-6 py-10 text-white md:px-12 md:py-12">
-      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5 bg-accent" />
-      <div className="relative flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-        <div className="max-w-2xl">
-          <h2 className="text-2xl font-bold md:text-3xl">{title}</h2>
-          {description && <p className="mt-2 text-white/80">{description}</p>}
-        </div>
-        <div className="flex shrink-0 flex-wrap gap-3">
-          <Button href={primaryAction.href}>
-            {primaryAction.label}
-          </Button>
+    <div className="relative overflow-hidden rounded-lg bg-primary-dark bg-dots text-white">
+      <div className="px-6 py-10 md:w-[58%] md:px-12 md:py-12">
+        <h2 className="text-2xl font-bold md:text-3xl">{title}</h2>
+        {description && <p className="mt-2 text-white/80">{description}</p>}
+        {note && <p className="mt-4 inline-block rounded-md bg-white/10 px-3 py-1.5 text-sm font-semibold">{note}</p>}
+        <div className={cn("flex flex-wrap gap-3", note ? "mt-5" : "mt-7")}>
+          <Button href={primaryAction.href}>{primaryAction.label}</Button>
           {secondaryAction && (
             <Button href={secondaryAction.href} variant="outlineLight">
               {secondaryAction.label}
             </Button>
           )}
+        </div>
+      </div>
+      <div className="absolute inset-y-0 right-0 hidden w-[40%] md:block">
+        <div aria-hidden="true" className="absolute inset-0 -translate-x-2 bg-brand-red clip-slant" />
+        <div className="absolute inset-0 bg-primary clip-slant">
+          <Image src={image} alt="" fill sizes="40vw" className="object-cover" />
         </div>
       </div>
     </div>

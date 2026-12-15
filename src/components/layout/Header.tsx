@@ -24,7 +24,7 @@ export function Header() {
       {/* lg:z-[55]: the body is a flex column, so this row is its own stacking layer; it must sit above
           the sticky nav (z-50) for the search results to drop over it. */}
       <header data-sticky-header className="sticky top-0 z-50 border-b border-line bg-white lg:static lg:z-[55] lg:border-0">
-        <Container className="flex h-18 items-center justify-between gap-4 lg:h-24">
+        <Container className="flex h-18 items-center justify-between gap-4 lg:h-26">
           <div className="flex items-center gap-5">
             <Logo priority />
             <Image

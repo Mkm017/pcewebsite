@@ -13,7 +13,7 @@ const linkClasses =
 
 /**
  * "Home › Academics › Current page". Ancestors are styled as real links (underlined, brand colour)
- * so first-time visitors recognise them as clickable. On one line: a long current label truncates.
+ * so first-time visitors recognise them as clickable. A long current label wraps rather than being cut off.
  */
 export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
   const ancestors = items.slice(0, -1);
@@ -39,7 +39,7 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
         {current && (
           <li className="flex min-w-0 items-center gap-0.5">
             <ChevronRight className="size-4 shrink-0 text-muted" strokeWidth={2.5} aria-hidden="true" />
-            <span aria-current="page" title={current.label} className="truncate px-2 py-1.5 font-bold text-ink">
+            <span aria-current="page" className="px-2 py-1.5 font-bold leading-snug text-ink">
               {current.label}
             </span>
           </li>

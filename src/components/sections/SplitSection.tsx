@@ -55,7 +55,7 @@ export function SplitSection({
           </div>
           {children && <div className="mt-6">{children}</div>}
           {stats && (
-            <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
               {stats.map((stat) => (
                 <StatCard key={stat.label} {...stat} />
               ))}
